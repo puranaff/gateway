@@ -1,0 +1,124 @@
+
+----------Replace this in all files with your domain/subdomain----------
+free.upigateway.dev
+------------------------------------------------------------------------
+
+
+
+----------v2.0----------
+
+++++++++++++ New Features ++++++++++++
+
+Permanent link
+Bharatpe automatic
+Amazonpay automatic
+Googlepay added
+QuintasPay added
+Random/Default merchant
+Permanent link
+Tutorials Added
+Payment Page Themes
+
+
+++++++++++++ Enhanced Features ++++++++++++
+
+updated Freecharge API
+updated PhonePe code
+updated HDFC qr api
+updated AmazonPay API
+refresh hdfc key automatically
+updated crons
+Light theme fixed
+Dark theme enhanced
+can accept decimal payments
+UI enhanced
+OTP default - YES
+
+Amazon pay cookies problem fixed
+HDFC key update every month fixed
+
+
+++++++++++++ Current Status ++++++++++++
+
+Paytm - Direct
+Phonepe - Direct
+BharatPe - Direct
+Mobikwik - Direct
+SBI - Direct
+HDFC - API
+Freecharge - API
+AmazonPay - API
+GooglePay - API
+Quintus - API
+
+** only allowed IP addresses can use API
+------------------------
+
+
+
+----------v1.0----------
+Home page, Login page, Register Page design
+
+Payment Link (Admin) problem fixed
+
+Payment Link popup close
+
+UI improvements
+
+FreeCharge OTP connection enabed
+
+FreeCharge transaction status auto verify
+
+Dark Theme
+
+Modern Payment Page
+
+New Transaction at top
+
+SBI merchant All UPI button
+
+Api regeneration fixed
+
+Inspect tool disabled for payment pages and admin page
+
+Css issues fixed
+-all files in auth
+
+Gpay share button added
+
+Hdfc upi request (status issue fixed)
+
+Amazonpay added
+
+Cron job fixed
+-for all features
+
+Whatsapp api options added
+
+Webhook_sent check added
+-in mysql table
+
+Unnecessary files removed
+
+Some other minor redirect issues fixed
+
+No dependency on external links
+-no external css
+
+No external qr generation
+-local qr generation
+
+Typo Error fixed
+
+Admin/API Partner text
+
+Menu not working in mobile
+
+Useless link removed
+
+Phonepe upiid not added from panel
+
+Hdfc upiid not added from panel
+
+EMAIL SMTP
+------------------------

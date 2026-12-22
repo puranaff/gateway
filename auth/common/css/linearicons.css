@@ -1,0 +1,758 @@
+/* ================================================
+   Enhanced Linearicons Icon Font - Modern Edition
+   ================================================ */
+
+:root {
+    /* Icon Colors */
+    --icon-primary: #667eea;
+    --icon-secondary: #64748b;
+    --icon-success: #10b981;
+    --icon-danger: #ef4444;
+    --icon-warning: #f59e0b;
+    --icon-info: #06b6d4;
+    --icon-light: #f8fafc;
+    --icon-dark: #0f172a;
+    
+    /* Icon Sizes */
+    --icon-xs: 0.75rem;
+    --icon-sm: 1rem;
+    --icon-base: 1.25rem;
+    --icon-lg: 1.5rem;
+    --icon-xl: 2rem;
+    --icon-2xl: 2.5rem;
+    --icon-3xl: 3rem;
+    
+    /* Icon Effects */
+    --icon-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --icon-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --icon-shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Enhanced Font Face Declaration */
+@font-face {
+    font-family: 'Linearicons-Free';
+    src: url('../fonts/Linearicons-Free-w118d.eot');
+    src: url('../fonts/Linearicons-Free-.eot#iefixw118d') format('embedded-opentype'),
+         url('../fonts/Linearicons-Free-w118d.woff2') format('woff2'),
+         url('../fonts/Linearicons-Free-w118d.woff') format('woff'),
+         url('../fonts/Linearicons-Free-w118d.ttf') format('truetype'),
+         url('../fonts/Linearicons-Free-w118d.svg#Linearicons-Free') format('svg');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap; /* Better performance */
+}
+
+/* Enhanced Base Icon Class */
+.lnr {
+    font-family: 'Linearicons-Free';
+    speak: never;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    display: inline-block;
+    vertical-align: middle;
+    transition: var(--icon-transition);
+    
+    /* Enhanced Font Rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* Icon Size Variants */
+.lnr-xs {
+    font-size: var(--icon-xs);
+}
+
+.lnr-sm {
+    font-size: var(--icon-sm);
+}
+
+.lnr-base {
+    font-size: var(--icon-base);
+}
+
+.lnr-lg {
+    font-size: var(--icon-lg);
+}
+
+.lnr-xl {
+    font-size: var(--icon-xl);
+}
+
+.lnr-2xl {
+    font-size: var(--icon-2xl);
+}
+
+.lnr-3xl {
+    font-size: var(--icon-3xl);
+}
+
+/* Icon Color Variants */
+.lnr-primary {
+    color: var(--icon-primary);
+}
+
+.lnr-secondary {
+    color: var(--icon-secondary);
+}
+
+.lnr-success {
+    color: var(--icon-success);
+}
+
+.lnr-danger {
+    color: var(--icon-danger);
+}
+
+.lnr-warning {
+    color: var(--icon-warning);
+}
+
+.lnr-info {
+    color: var(--icon-info);
+}
+
+.lnr-light {
+    color: var(--icon-light);
+}
+
+.lnr-dark {
+    color: var(--icon-dark);
+}
+
+/* Enhanced Icon Effects */
+.lnr-hover-grow:hover {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.lnr-hover-spin:hover {
+    transform: rotate(15deg);
+    cursor: pointer;
+}
+
+.lnr-hover-pulse:hover {
+    animation: iconPulse 0.6s ease-in-out;
+}
+
+.lnr-hover-bounce:hover {
+    animation: iconBounce 0.5s ease;
+}
+
+.lnr-hover-shake:hover {
+    animation: iconShake 0.5s ease;
+}
+
+/* Spinning Animation */
+.lnr-spin {
+    animation: iconSpin 2s linear infinite;
+}
+
+.lnr-spin-fast {
+    animation: iconSpin 1s linear infinite;
+}
+
+.lnr-spin-slow {
+    animation: iconSpin 3s linear infinite;
+}
+
+/* Pulse Animation */
+.lnr-pulse {
+    animation: iconPulse 2s ease-in-out infinite;
+}
+
+/* Bounce Animation */
+.lnr-bounce {
+    animation: iconBounce 1s ease infinite;
+}
+
+/* Keyframe Animations */
+@keyframes iconSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes iconPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.15);
+        opacity: 0.8;
+    }
+}
+
+@keyframes iconBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes iconShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-4px);
+    }
+    75% {
+        transform: translateX(4px);
+    }
+}
+
+@keyframes iconFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Icon Badges */
+.lnr-badge {
+    position: relative;
+    display: inline-block;
+}
+
+.lnr-badge::after {
+    content: attr(data-badge);
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--icon-danger);
+    color: white;
+    font-size: 0.65rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 10px;
+    line-height: 1;
+    min-width: 18px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Icon with Background Shapes */
+.lnr-bg-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5em;
+    height: 2.5em;
+    background: var(--icon-light);
+    border-radius: 50%;
+    box-shadow: var(--icon-shadow);
+    transition: var(--icon-transition);
+}
+
+.lnr-bg-circle:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--icon-shadow-lg);
+}
+
+.lnr-bg-square {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5em;
+    height: 2.5em;
+    background: var(--icon-light);
+    border-radius: 0.5rem;
+    box-shadow: var(--icon-shadow);
+    transition: var(--icon-transition);
+}
+
+.lnr-bg-square:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--icon-shadow-lg);
+}
+
+.lnr-bg-rounded {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5em;
+    height: 2.5em;
+    background: var(--icon-light);
+    border-radius: 1rem;
+    box-shadow: var(--icon-shadow);
+    transition: var(--icon-transition);
+}
+
+/* Gradient Icons */
+.lnr-gradient {
+    background: linear-gradient(135deg, var(--icon-primary) 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.lnr-gradient-warm {
+    background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.lnr-gradient-cool {
+    background: linear-gradient(135deg, #06b6d4 0%, #667eea 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Icon with Glow Effect */
+.lnr-glow {
+    filter: drop-shadow(0 0 8px currentColor);
+    opacity: 0.9;
+}
+
+.lnr-glow:hover {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px currentColor);
+}
+
+/* Icon Stack (for layering icons) */
+.lnr-stack {
+    position: relative;
+    display: inline-block;
+    width: 2em;
+    height: 2em;
+    line-height: 2em;
+    vertical-align: middle;
+}
+
+.lnr-stack-1x,
+.lnr-stack-2x {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    text-align: center;
+}
+
+.lnr-stack-1x {
+    line-height: inherit;
+    font-size: 1em;
+}
+
+.lnr-stack-2x {
+    font-size: 2em;
+}
+
+/* Icon List Styling */
+.lnr-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.lnr-list li {
+    position: relative;
+    padding-left: 2em;
+    margin-bottom: 0.5em;
+}
+
+.lnr-list li .lnr {
+    position: absolute;
+    left: 0;
+    top: 0.125em;
+    color: var(--icon-primary);
+}
+
+/* Fixed Width Icons (for alignment) */
+.lnr-fw {
+    width: 1.28571429em;
+    text-align: center;
+}
+
+/* Bordered Icons */
+.lnr-border {
+    padding: 0.5em;
+    border: 2px solid var(--icon-secondary);
+    border-radius: 0.375rem;
+    transition: var(--icon-transition);
+}
+
+.lnr-border:hover {
+    border-color: var(--icon-primary);
+    background: rgba(102, 126, 234, 0.05);
+}
+
+/* Icon Button Style */
+.lnr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75em;
+    background: var(--icon-primary);
+    color: white;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: var(--icon-transition);
+    box-shadow: var(--icon-shadow);
+}
+
+.lnr-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--icon-shadow-lg);
+    background: #5568d3;
+}
+
+.lnr-btn:active {
+    transform: translateY(0);
+    box-shadow: var(--icon-shadow);
+}
+
+/* Icon Grid Layout */
+.lnr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.lnr-grid-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    transition: var(--icon-transition);
+    cursor: pointer;
+}
+
+.lnr-grid-item:hover {
+    background: var(--icon-light);
+    transform: translateY(-4px);
+    box-shadow: var(--icon-shadow);
+}
+
+/* Rotated Icons */
+.lnr-rotate-90 {
+    transform: rotate(90deg);
+}
+
+.lnr-rotate-180 {
+    transform: rotate(180deg);
+}
+
+.lnr-rotate-270 {
+    transform: rotate(270deg);
+}
+
+/* Flipped Icons */
+.lnr-flip-horizontal {
+    transform: scaleX(-1);
+}
+
+.lnr-flip-vertical {
+    transform: scaleY(-1);
+}
+
+/* Icon Notification Dot */
+.lnr-notification {
+    position: relative;
+}
+
+.lnr-notification::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    background: var(--icon-danger);
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+/* Accessibility - Hidden but screen reader friendly */
+.lnr-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ================================================
+   Icon Character Mappings (Maintained)
+   ================================================ */
+
+.lnr-home:before { content: "\e800"; }
+.lnr-apartment:before { content: "\e801"; }
+.lnr-pencil:before { content: "\e802"; }
+.lnr-magic-wand:before { content: "\e803"; }
+.lnr-drop:before { content: "\e804"; }
+.lnr-lighter:before { content: "\e805"; }
+.lnr-poop:before { content: "\e806"; }
+.lnr-sun:before { content: "\e807"; }
+.lnr-moon:before { content: "\e808"; }
+.lnr-cloud:before { content: "\e809"; }
+.lnr-cloud-upload:before { content: "\e80a"; }
+.lnr-cloud-download:before { content: "\e80b"; }
+.lnr-cloud-sync:before { content: "\e80c"; }
+.lnr-cloud-check:before { content: "\e80d"; }
+.lnr-database:before { content: "\e80e"; }
+.lnr-lock:before { content: "\e80f"; }
+.lnr-cog:before { content: "\e810"; }
+.lnr-trash:before { content: "\e811"; }
+.lnr-dice:before { content: "\e812"; }
+.lnr-heart:before { content: "\e813"; }
+.lnr-star:before { content: "\e814"; }
+.lnr-star-half:before { content: "\e815"; }
+.lnr-star-empty:before { content: "\e816"; }
+.lnr-flag:before { content: "\e817"; }
+.lnr-envelope:before { content: "\e818"; }
+.lnr-paperclip:before { content: "\e819"; }
+.lnr-inbox:before { content: "\e81a"; }
+.lnr-eye:before { content: "\e81b"; }
+.lnr-printer:before { content: "\e81c"; }
+.lnr-file-empty:before { content: "\e81d"; }
+.lnr-file-add:before { content: "\e81e"; }
+.lnr-enter:before { content: "\e81f"; }
+.lnr-exit:before { content: "\e820"; }
+.lnr-graduation-hat:before { content: "\e821"; }
+.lnr-license:before { content: "\e822"; }
+.lnr-music-note:before { content: "\e823"; }
+.lnr-film-play:before { content: "\e824"; }
+.lnr-camera-video:before { content: "\e825"; }
+.lnr-camera:before { content: "\e826"; }
+.lnr-picture:before { content: "\e827"; }
+.lnr-book:before { content: "\e828"; }
+.lnr-bookmark:before { content: "\e829"; }
+.lnr-user:before { content: "\e82a"; }
+.lnr-users:before { content: "\e82b"; }
+.lnr-shirt:before { content: "\e82c"; }
+.lnr-store:before { content: "\e82d"; }
+.lnr-cart:before { content: "\e82e"; }
+.lnr-tag:before { content: "\e82f"; }
+.lnr-phone-handset:before { content: "\e830"; }
+.lnr-phone:before { content: "\e831"; }
+.lnr-pushpin:before { content: "\e832"; }
+.lnr-map-marker:before { content: "\e833"; }
+.lnr-map:before { content: "\e834"; }
+.lnr-location:before { content: "\e835"; }
+.lnr-calendar-full:before { content: "\e836"; }
+.lnr-keyboard:before { content: "\e837"; }
+.lnr-spell-check:before { content: "\e838"; }
+.lnr-screen:before { content: "\e839"; }
+.lnr-smartphone:before { content: "\e83a"; }
+.lnr-tablet:before { content: "\e83b"; }
+.lnr-laptop:before { content: "\e83c"; }
+.lnr-laptop-phone:before { content: "\e83d"; }
+.lnr-power-switch:before { content: "\e83e"; }
+.lnr-bubble:before { content: "\e83f"; }
+.lnr-heart-pulse:before { content: "\e840"; }
+.lnr-construction:before { content: "\e841"; }
+.lnr-pie-chart:before { content: "\e842"; }
+.lnr-chart-bars:before { content: "\e843"; }
+.lnr-gift:before { content: "\e844"; }
+.lnr-diamond:before { content: "\e845"; }
+.lnr-linearicons:before { content: "\e846"; }
+.lnr-dinner:before { content: "\e847"; }
+.lnr-coffee-cup:before { content: "\e848"; }
+.lnr-leaf:before { content: "\e849"; }
+.lnr-paw:before { content: "\e84a"; }
+.lnr-rocket:before { content: "\e84b"; }
+.lnr-briefcase:before { content: "\e84c"; }
+.lnr-bus:before { content: "\e84d"; }
+.lnr-car:before { content: "\e84e"; }
+.lnr-train:before { content: "\e84f"; }
+.lnr-bicycle:before { content: "\e850"; }
+.lnr-wheelchair:before { content: "\e851"; }
+.lnr-select:before { content: "\e852"; }
+.lnr-earth:before { content: "\e853"; }
+.lnr-smile:before { content: "\e854"; }
+.lnr-sad:before { content: "\e855"; }
+.lnr-neutral:before { content: "\e856"; }
+.lnr-mustache:before { content: "\e857"; }
+.lnr-alarm:before { content: "\e858"; }
+.lnr-bullhorn:before { content: "\e859"; }
+.lnr-volume-high:before { content: "\e85a"; }
+.lnr-volume-medium:before { content: "\e85b"; }
+.lnr-volume-low:before { content: "\e85c"; }
+.lnr-volume:before { content: "\e85d"; }
+.lnr-mic:before { content: "\e85e"; }
+.lnr-hourglass:before { content: "\e85f"; }
+.lnr-undo:before { content: "\e860"; }
+.lnr-redo:before { content: "\e861"; }
+.lnr-sync:before { content: "\e862"; }
+.lnr-history:before { content: "\e863"; }
+.lnr-clock:before { content: "\e864"; }
+.lnr-download:before { content: "\e865"; }
+.lnr-upload:before { content: "\e866"; }
+.lnr-enter-down:before { content: "\e867"; }
+.lnr-exit-up:before { content: "\e868"; }
+.lnr-bug:before { content: "\e869"; }
+.lnr-code:before { content: "\e86a"; }
+.lnr-link:before { content: "\e86b"; }
+.lnr-unlink:before { content: "\e86c"; }
+.lnr-thumbs-up:before { content: "\e86d"; }
+.lnr-thumbs-down:before { content: "\e86e"; }
+.lnr-magnifier:before { content: "\e86f"; }
+.lnr-cross:before { content: "\e870"; }
+.lnr-menu:before { content: "\e871"; }
+.lnr-list:before { content: "\e872"; }
+.lnr-chevron-up:before { content: "\e873"; }
+.lnr-chevron-down:before { content: "\e874"; }
+.lnr-chevron-left:before { content: "\e875"; }
+.lnr-chevron-right:before { content: "\e876"; }
+.lnr-arrow-up:before { content: "\e877"; }
+.lnr-arrow-down:before { content: "\e878"; }
+.lnr-arrow-left:before { content: "\e879"; }
+.lnr-arrow-right:before { content: "\e87a"; }
+.lnr-move:before { content: "\e87b"; }
+.lnr-warning:before { content: "\e87c"; }
+.lnr-question-circle:before { content: "\e87d"; }
+.lnr-menu-circle:before { content: "\e87e"; }
+.lnr-checkmark-circle:before { content: "\e87f"; }
+.lnr-cross-circle:before { content: "\e880"; }
+.lnr-plus-circle:before { content: "\e881"; }
+.lnr-circle-minus:before { content: "\e882"; }
+.lnr-arrow-up-circle:before { content: "\e883"; }
+.lnr-arrow-down-circle:before { content: "\e884"; }
+.lnr-arrow-left-circle:before { content: "\e885"; }
+.lnr-arrow-right-circle:before { content: "\e886"; }
+.lnr-chevron-up-circle:before { content: "\e887"; }
+.lnr-chevron-down-circle:before { content: "\e888"; }
+.lnr-chevron-left-circle:before { content: "\e889"; }
+.lnr-chevron-right-circle:before { content: "\e88a"; }
+.lnr-crop:before { content: "\e88b"; }
+.lnr-frame-expand:before { content: "\e88c"; }
+.lnr-frame-contract:before { content: "\e88d"; }
+.lnr-layers:before { content: "\e88e"; }
+.lnr-funnel:before { content: "\e88f"; }
+.lnr-text-format:before { content: "\e890"; }
+.lnr-text-format-remove:before { content: "\e891"; }
+.lnr-text-size:before { content: "\e892"; }
+.lnr-bold:before { content: "\e893"; }
+.lnr-italic:before { content: "\e894"; }
+.lnr-underline:before { content: "\e895"; }
+.lnr-strikethrough:before { content: "\e896"; }
+.lnr-highlight:before { content: "\e897"; }
+.lnr-text-align-left:before { content: "\e898"; }
+.lnr-text-align-center:before { content: "\e899"; }
+.lnr-text-align-right:before { content: "\e89a"; }
+.lnr-text-align-justify:before { content: "\e89b"; }
+.lnr-line-spacing:before { content: "\e89c"; }
+.lnr-indent-increase:before { content: "\e89d"; }
+.lnr-indent-decrease:before { content: "\e89e"; }
+.lnr-pilcrow:before { content: "\e89f"; }
+.lnr-direction-ltr:before { content: "\e8a0"; }
+.lnr-direction-rtl:before { content: "\e8a1"; }
+.lnr-page-break:before { content: "\e8a2"; }
+.lnr-sort-alpha-asc:before { content: "\e8a3"; }
+.lnr-sort-amount-asc:before { content: "\e8a4"; }
+.lnr-hand:before { content: "\e8a5"; }
+.lnr-pointer-up:before { content: "\e8a6"; }
+.lnr-pointer-right:before { content: "\e8a7"; }
+.lnr-pointer-down:before { content: "\e8a8"; }
+.lnr-pointer-left:before { content: "\e8a9"; }
+
+/* ================================================
+   Responsive Icon Sizing
+   ================================================ */
+
+@media (max-width: 768px) {
+    .lnr-responsive {
+        font-size: var(--icon-sm);
+    }
+    
+    .lnr-bg-circle,
+    .lnr-bg-square,
+    .lnr-bg-rounded {
+        width: 2em;
+        height: 2em;
+    }
+}
+
+@media (min-width: 769px) {
+    .lnr-responsive {
+        font-size: var(--icon-base);
+    }
+}
+
+@media (min-width: 1024px) {
+    .lnr-responsive {
+        font-size: var(--icon-lg);
+    }
+}
+
+/* ================================================
+   Dark Mode Support
+   ================================================ */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --icon-light: #1e293b;
+        --icon-dark: #f8fafc;
+    }
+    
+    .lnr-border {
+        border-color: #475569;
+    }
+    
+    .lnr-bg-circle,
+    .lnr-bg-square,
+    .lnr-bg-rounded {
+        background: #1e293b;
+    }
+}
+
+/* ================================================
+   Print Styles
+   ================================================ */
+
+@media print {
+    .lnr {
+        color: #000 !important;
+    }
+    
+    .lnr-spin,
+    .lnr-pulse,
+    .lnr-bounce {
+        animation: none !important;
+    }
+}
+
+/* ================================================
+   Reduced Motion Support
+   ================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .lnr,
+    .lnr-hover-grow,
+    .lnr-hover-spin,
+    .lnr-hover-pulse,
+    .lnr-hover-bounce,
+    .lnr-hover-shake,
+    .lnr-spin,
+    .lnr-spin-fast,
+    .lnr-spin-slow,
+    .lnr-pulse,
+    .lnr-bounce {
+        animation: none !important;
+        transition: none !important;
+    }
+}

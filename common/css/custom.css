@@ -1,0 +1,314 @@
+/**
+ * Custom CSS - Enhanced UI/UX
+ * Brand colors preserved: #d2153e (accent), #141da2/#e91e63 (gradients)
+ * All functionality and class names maintained
+ */
+
+/* =========================================
+   1. CSS Variables & Theme Configuration
+   ========================================= */
+:root {
+    /* Brand Colors */
+    --color-primary: #d2153e;
+    --color-primary-dark: #b51235;
+    --color-primary-light: #e84a6a;
+    --color-secondary: #141da2;
+    --color-accent: #e91e63;
+    
+    /* Text Colors */
+    --text-heading: #560c6b;
+    --text-body: #33334a;
+    --text-muted: #515978;
+    --text-light: #ffffff;
+    
+    /* Backgrounds */
+    --bg-white: #ffffff;
+    --bg-light: #f8f9fc;
+    --bg-gradient-start: #141da2;
+    --bg-gradient-end: #e91e63;
+    
+    /* Shadows & Depth */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.16);
+    --shadow-hover: 0 12px 32px rgba(210, 21, 62, 0.25);
+    
+    /* Spacing Scale */
+    --space-xs: 8px;
+    --space-sm: 16px;
+    --space-md: 24px;
+    --space-lg: 40px;
+    --space-xl: 64px;
+    
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --radius-full: 50%;
+    
+    /* Transitions */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Typography */
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --line-height-tight: 1.1;
+    --line-height-normal: 1.6;
+    
+    /* Accessibility */
+    --focus-ring: 0 0 0 3px rgba(210, 21, 62, 0.4);
+}
+
+/* =========================================
+   2. Global Reset & Base Styles
+   ========================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: 16px;
+    line-height: var(--line-height-normal);
+    color: var(--text-body);
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--bg-white);
+}
+
+/* =========================================
+   3. Typography Enhancements
+   ========================================= */
+h1, h2, h3, h4, h5, h6 {
+    line-height: var(--line-height-tight) !important;
+    color: var(--text-heading);
+    font-weight: var(--font-weight-semibold);
+    margin: 0 0 var(--space-sm) 0;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3rem); }
+h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+h4 { font-size: clamp(1.25rem, 2.5vw, 1.5rem); }
+h5 { font-size: 1.125rem; }
+h6 { font-size: 1rem; }
+
+p {
+    margin: 0 0 var(--space-sm) 0;
+    color: var(--text-body);
+}
+
+/* Section Title Underline - Enhanced */
+.hero-section .content-wrap h1::after,
+section h1::after,
+h1.left::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+    margin-top: 16px;
+    margin-left: 0;
+    border-radius: 2px;
+    transition: transform var(--transition-normal);
+}
+
+section h1::after,
+h1.left::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Hover effect for title underline */
+.hero-section .content-wrap h1:hover::after,
+section h1:hover::after {
+    transform: scaleX(1.2);
+}
+
+/* =========================================
+   4. Header & Navigation
+   ========================================= */
+#header {
+    padding: 12px 20px;
+    background-color: var(--bg-white);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: box-shadow var(--transition-normal);
+}
+
+#header.header-scrolled {
+    box-shadow: var(--shadow-md);
+}
+
+#header #logo img {
+    width: 200px;
+    height: auto;
+    transition: transform var(--transition-fast);
+}
+
+#header #logo img:hover {
+    transform: scale(1.02);
+}
+
+/* Navigation Menu */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu > li {
+    margin-left: 25px;
+    position: relative;
+}
+
+.nav-menu a {
+    text-transform: capitalize;
+    font-size: 15px;
+    font-weight: var(--font-weight-medium);
+    color: var(--text-body);
+    text-decoration: none;
+    padding: 8px 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color var(--transition-fast);
+    position: relative;
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    transition: width var(--transition-normal);
+    border-radius: 2px;
+}
+
+.nav-menu a:hover::after,
+.nav-menu li > .menu-active::after {
+    width: 100%;
+}
+
+.nav-menu li > .menu-active,
+#header.header-scrolled .nav-menu > li .menu-active {
+    color: var(--color-primary) !important;
+}
+
+.nav-menu a:hover {
+    color: var(--color-primary);
+}
+
+.nav-menu li img {
+    width: 20px;
+    height: auto;
+    margin-top: -5px;
+    vertical-align: middle;
+    transition: transform var(--transition-fast);
+}
+
+.nav-menu li img:hover {
+    transform: scale(1.1);
+}
+
+/* Language Box */
+.languagebox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.languagebox a {
+    margin-right: 10px;
+    font-size: 14px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.languagebox a:hover {
+    color: var(--color-primary);
+}
+
+.languagebox img {
+    height: 30px;
+    width: auto;
+    border-radius: var(--radius-sm);
+    transition: transform var(--transition-fast);
+}
+
+.languagebox img:hover {
+    transform: scale(1.05);
+}
+
+/* =========================================
+   5. Layout & Sections
+   ========================================= */
+.section-gap {
+    padding: var(--space-lg) 0;
+}
+
+.section-title-wrap {
+    margin-bottom: var(--space-lg);
+    text-align: center;
+}
+
+.page-top-section {
+    padding-top: 100px;
+    padding-bottom: 20px;
+    background: url("../img/page-top-bg.png") center/cover no-repeat;
+    position: relative;
+}
+
+.page-top-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+    z-index: 1;
+}
+
+.page-top-section > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================================
+   6. Hero Section
+   ========================================= */
+.version1 .hero-section {
+    background: url("../img/hero/hero-bg3.png") no-repeat left center/cover;
+    position: relative;
+    overflow: hidden;
+}
+
+.version1 .hero-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(20, 29, 162, 0.1) 0%, rgba(233, 30, 99, 0.1) 100%);
+    z-index: 1;
+}
+
+.hero-section .content-wrap {
+    position: relative;
+    z-index: 2;
+}
+
+.hero

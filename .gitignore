@@ -1,0 +1,27 @@
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+config.php
+
+# Dependencies
+vendor/
+node_modules/
+
+# Archives and backups
+*.zip
+*.bak
+*.log
+
+# Database dumps
+SQL/*.sql
+
+# Runtime files
+uploads/
+cache/
+tmp/
+
+# OS files
+.DS_Store
+Thumbs.db

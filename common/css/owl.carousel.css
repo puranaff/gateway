@@ -1,0 +1,452 @@
+/**
+ * Owl Carousel v2.2.0 - Enhanced UI
+ * Copyright 2013-2016 David Deutsch
+ * Licensed under MIT
+ * 
+ * ⚠️ Functional properties preserved - Visual enhancements only
+ */
+
+/* =========================================
+   1. Theme Variables
+   ========================================= */
+:root {
+    --owl-nav-color: #ffffff;
+    --owl-nav-bg: rgba(0, 0, 0, 0.5);
+    --owl-nav-bg-hover: rgba(0, 0, 0, 0.8);
+    --owl-nav-size: 40px;
+    --owl-nav-radius: 50%;
+    --owl-dot-color: #d1d5db;
+    --owl-dot-active: #1a73e8;
+    --owl-dot-size: 10px;
+    --owl-dot-active-size: 12px;
+    --owl-transition-speed: 300ms;
+    --owl-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================
+   2. Core Carousel - DO NOT MODIFY FUNCTIONAL PROPERTIES
+   ========================================= */
+.owl-carousel {
+    display: none;
+    width: 100%;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+    z-index: 1;
+}
+
+.owl-carousel .owl-stage {
+    position: relative;
+    -ms-touch-action: pan-Y;
+    touch-action: pan-y;
+}
+
+.owl-carousel .owl-stage:after {
+    content: ".";
+    display: block;
+    clear: both;
+    visibility: hidden;
+    line-height: 0;
+    height: 0;
+}
+
+.owl-carousel .owl-stage-outer {
+    position: relative;
+    overflow: hidden;
+    -webkit-transform: translate3d(0px, 0px, 0px);
+    transform: translate3d(0px, 0px, 0px);
+}
+
+.owl-carousel .owl-item {
+    position: relative;
+    min-height: 1px;
+    float: left;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+.owl-carousel .owl-item img {
+    display: block;
+    width: 100%;
+    -webkit-transform-style: preserve-3d;
+    transform-style: preserve-3d;
+}
+
+.owl-carousel.owl-loaded {
+    display: block;
+}
+
+.owl-carousel.owl-loading {
+    opacity: 0;
+    display: block;
+}
+
+.owl-carousel.owl-hidden {
+    opacity: 0;
+}
+
+.owl-carousel.owl-refresh .owl-item {
+    visibility: hidden;
+}
+
+.owl-carousel.owl-drag .owl-item {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.owl-carousel.owl-grab {
+    cursor: move;
+    cursor: grab;
+}
+
+.owl-carousel.owl-rtl {
+    direction: rtl;
+}
+
+.owl-carousel.owl-rtl .owl-item {
+    float: right;
+}
+
+.no-js .owl-carousel {
+    display: block;
+}
+
+/* =========================================
+   3. Navigation Buttons (Enhanced)
+   ========================================= */
+.owl-carousel .owl-nav {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    pointer-events: none; /* Allow clicks to pass through container */
+    margin: 0;
+    padding: 0;
+}
+
+.owl-carousel .owl-nav button.owl-prev,
+.owl-carousel .owl-nav button.owl-next {
+    position: relative;
+    width: var(--owl-nav-size);
+    height: var(--owl-nav-size);
+    margin: 0 10px;
+    padding: 0;
+    background-color: var(--owl-nav-bg);
+    color: var(--owl-nav-color);
+    border: none;
+    border-radius: var(--owl-nav-radius);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    pointer-events: auto; /* Re-enable clicks on buttons */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--owl-transition-speed) ease;
+    box-shadow: var(--owl-shadow);
+    -webkit-user-select: none;
+    user-select: none;
+    line-height: 1;
+}
+
+.owl-carousel .owl-nav button.owl-prev:hover,
+.owl-carousel .owl-nav button.owl-next:hover {
+    background-color: var(--owl-nav-bg-hover);
+    transform: scale(1.05);
+}
+
+.owl-carousel .owl-nav button.owl-prev:disabled,
+.owl-carousel .owl-nav button.owl-next:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.owl-carousel .owl-nav button.owl-prev:focus,
+.owl-carousel .owl-nav button.owl-next:focus {
+    outline: 2px solid var(--owl-dot-active);
+    outline-offset: 2px;
+}
+
+/* Arrow Icons using CSS (fallback if no SVG/text) */
+.owl-carousel .owl-nav .owl-prev::before {
+    content: "‹";
+}
+
+.owl-carousel .owl-nav .owl-next::before {
+    content: "›";
+}
+
+.owl-carousel .owl-nav.disabled,
+.owl-carousel .owl-dots.disabled {
+    display: none;
+}
+
+/* =========================================
+   4. Pagination Dots (Enhanced)
+   ========================================= */
+.owl-carousel .owl-dots {
+    text-align: center;
+    margin-top: 15px;
+    padding: 0 10px;
+    line-height: 1;
+}
+
+.owl-carousel .owl-dot {
+    display: inline-block;
+    margin: 0 4px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    transition: transform var(--owl-transition-speed) ease;
+}
+
+.owl-carousel .owl-dot:hover {
+    transform: scale(1.1);
+}
+
+.owl-carousel .owl-dot span {
+    display: block;
+    width: var(--owl-dot-size);
+    height: var(--owl-dot-size);
+    margin: 5px 3px;
+    background: var(--owl-dot-color);
+    border-radius: 50%;
+    transition: all var(--owl-transition-speed) ease;
+    opacity: 0.7;
+}
+
+.owl-carousel .owl-dot:hover span {
+    opacity: 1;
+    background: var(--owl-dot-active);
+}
+
+.owl-carousel .owl-dot.active span {
+    width: var(--owl-dot-active-size);
+    height: var(--owl-dot-active-size);
+    background: var(--owl-dot-active);
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.owl-carousel .owl-dot:focus span {
+    outline: 2px solid var(--owl-dot-active);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   5. Animations Plugin
+   ========================================= */
+.owl-carousel .animated {
+    -webkit-animation-duration: 1000ms;
+    animation-duration: 1000ms;
+    -webkit-animation-fill-mode: both;
+    animation-fill-mode: both;
+}
+
+.owl-carousel .owl-animated-in {
+    z-index: 0;
+}
+
+.owl-carousel .owl-animated-out {
+    z-index: 1;
+}
+
+.owl-carousel .fadeOut {
+    -webkit-animation-name: fadeOut;
+    animation-name: fadeOut;
+}
+
+@-webkit-keyframes fadeOut {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes fadeOut {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .owl-carousel .animated {
+        -webkit-animation-duration: 1ms !important;
+        animation-duration: 1ms !important;
+        transition-duration: 1ms !important;
+    }
+}
+
+/* =========================================
+   6. Auto Height Plugin
+   ========================================= */
+.owl-height {
+    transition: height 500ms ease-in-out;
+}
+
+/* =========================================
+   7. Lazy Load Plugin (Enhanced)
+   ========================================= */
+.owl-carousel .owl-item .owl-lazy {
+    opacity: 0;
+    transition: opacity 400ms ease;
+}
+
+.owl-carousel .owl-item .owl-lazy.owl-loaded {
+    opacity: 1;
+}
+
+.owl-carousel .owl-item img.owl-lazy {
+    -webkit-transform-style: preserve-3d;
+    transform-style: preserve-3d;
+}
+
+/* Placeholder styling for lazy images */
+.owl-carousel .owl-item .owl-lazy:not(.owl-loaded) {
+    background: linear-gradient(110deg, #f0f0f0 8%, #e0e0e0 18%, #f0f0f0 33%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s linear infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* =========================================
+   8. Video Plugin (Enhanced)
+   ========================================= */
+.owl-carousel .owl-video-wrapper {
+    position: relative;
+    height: 100%;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.owl-carousel .owl-video-play-icon {
+    position: absolute;
+    height: 64px;
+    width: 64px;
+    left: 50%;
+    top: 50%;
+    margin-left: -32px;
+    margin-top: -32px;
+    background: rgba(0, 0, 0, 0.6) url("owl.video.play.png") no-repeat center center;
+    background-size: 32px 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 1;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transition: all var(--owl-transition-speed) ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border: 3px solid rgba(255, 255, 255, 0.9);
+}
+
+.owl-carousel .owl-video-play-icon:hover {
+    transform: scale(1.15);
+    background-color: rgba(0, 0, 0, 0.85);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.owl-carousel .owl-video-playing .owl-video-tn,
+.owl-carousel .owl-video-playing .owl-video-play-icon {
+    display: none;
+}
+
+.owl-carousel .owl-video-tn {
+    opacity: 0;
+    height: 100%;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    transition: opacity 400ms ease;
+    border-radius: 8px;
+}
+
+.owl-carousel .owl-video-tn.owl-loaded {
+    opacity: 1;
+}
+
+.owl-carousel .owl-video-frame {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    width: 100%;
+}
+
+/* =========================================
+   9. RTL Enhancements
+   ========================================= */
+.owl-carousel.owl-rtl .owl-nav {
+    flex-direction: row-reverse;
+}
+
+.owl-carousel.owl-rtl .owl-nav .owl-prev::before {
+    content: "›";
+}
+
+.owl-carousel.owl-rtl .owl-nav .owl-next::before {
+    content: "‹";
+}
+
+/* =========================================
+   10. Responsive Adjustments
+   ========================================= */
+@media (max-width: 768px) {
+    :root {
+        --owl-nav-size: 36px;
+        --owl-dot-size: 8px;
+        --owl-dot-active-size: 10px;
+    }
+    
+    .owl-carousel .owl-nav button.owl-prev,
+    .owl-carousel .owl-nav button.owl-next {
+        margin: 0 5px;
+    }
+    
+    .owl-carousel .owl-dots {
+        margin-top: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --owl-nav-size: 32px;
+    }
+    
+    .owl-carousel .owl-nav {
+        display: none; /* Hide nav arrows on very small screens, rely on touch */
+    }
+}
+
+/* =========================================
+   11. Accessibility & Focus Management
+   ========================================= */
+.owl-carousel [role="button"]:focus,
+.owl-carousel button:focus {
+    outline: 2px solid var(--owl-dot-active);
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    :root {
+        --owl-nav-bg: #000;
+        --owl-nav-color: #fff;
+        --owl-dot-color: #666;
+        --owl-dot-active: #000;
+    }
+    
+    .owl-carousel .owl-dot span {
+        border: 2px solid currentColor;
+    }
+}

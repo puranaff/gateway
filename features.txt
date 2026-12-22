@@ -1,0 +1,33 @@
+⚡ UPI PAYMENT GATEWAY — FULL FEATURE LIST ⚡
+
+- 0% Transaction Fee UPI Gateway (Accept payments with zero transaction charges)
+- Automatic 1-Click Web Installer (install.php) with auto DB & .env creation
+- Dynamic Domain Auto-Detection (Works out-of-the-box on any domain or subdomain)
+- 100% Shared Hosting Compatible (Runs on Hostinger, cPanel, InterServer - No VPS needed)
+- Paytm Direct & API Payment Gateway Integration
+- PhonePe Direct & Merchant UPI Gateway Integration
+- BharatPe Automatic Instant Transaction Verification
+- Google Pay UPI Direct & QR Code Payment Integration
+- AmazonPay API & Automated Transaction Verification
+- SBI Merchant UPI Gateway Integration
+- HDFC Bank Auto QR & UPI Request Integration
+- Freecharge Merchant Gateway Integration
+- Mobikwik Direct UPI Gateway Support
+- QuintusPay Gateway API Support
+- Instant Dynamic QR Code Generation (GPay, PhonePe, Paytm, BHIM, Amazon Pay)
+- Instant Payment Verification & Webhook Callbacks for external websites
+- Merchant Dashboard for tracking sales, transactions, and payment links
+- Admin Control Panel for managing users, subscriptions, and system settings
+- Permanent Payment Links generation for merchants
+- Custom Payment Pages with themes (Dark Mode, Cyberpunk, Autobot, Modern)
+- Dynamic QR matrix renderer with instant download & share buttons
+- Multi-tier Subscription Plans management (Basic, Starter, Business, Enterprise)
+- Built-in SMTP Email Notification system for OTPs and alerts
+- Built-in WhatsApp Alert Integration (WAPI support)
+- Real-time Cron Job scripts for automated transaction status checks
+- RESTful API Endpoints for Create Order (/api/create-order.php) and Status Check (/api/check-order-status.php)
+- Customer Name & Mobile number tracking per payment order
+- UTR / Transaction Reference Number auto-matching system
+- Secure CSRF protection & SQL Injection prevention architecture
+- Clean Database Schema with no hardcoded credentials or customer data
+- Complete Developer & Setup Documentation included (English & Hindi)
